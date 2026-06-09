@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      - CORS_ORIGINS=*
+      - CLIP_MODEL=openai-vit-b-32
+      - DATABASE_PATH=/app/data/visionvault.db
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/models:/app/models:ro
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend

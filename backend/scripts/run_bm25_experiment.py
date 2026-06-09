@@ -6,7 +6,7 @@ from time import perf_counter
 import numpy as np
 
 import _bootstrap  # noqa: F401
-from app.database import SessionLocal
+from app.database import SessionLocal, init_db
 from app.services.experiment_service import (
     CocoPaths,
     caption_rounds_from_annotations,
@@ -54,6 +54,7 @@ def run_bm25_only(limit: int) -> dict:
     from rank_bm25 import BM25Okapi
 
     start = perf_counter()
+    init_db()
     paths = CocoPaths()
     paths.validate()
 

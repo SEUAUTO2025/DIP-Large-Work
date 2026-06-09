@@ -1,7 +1,7 @@
 import argparse
 
 import _bootstrap  # noqa: F401
-from app.database import SessionLocal
+from app.database import SessionLocal, init_db
 from app.services.retrieval_service import retrieval_service
 
 
@@ -15,6 +15,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    init_db()
     db = SessionLocal()
     try:
         result = retrieval_service.rebuild_index(

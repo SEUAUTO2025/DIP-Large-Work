@@ -1,7 +1,7 @@
 import argparse
 
 import _bootstrap  # noqa: F401
-from app.database import SessionLocal
+from app.database import SessionLocal, init_db
 from app.services.experiment_service import evaluate_text_queries, export_experiment
 
 
@@ -15,6 +15,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    init_db()
     db = SessionLocal()
     try:
         result = evaluate_text_queries(

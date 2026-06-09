@@ -2,7 +2,7 @@ import argparse
 from pathlib import Path
 
 import _bootstrap  # noqa: F401
-from app.database import SessionLocal
+from app.database import SessionLocal, init_db
 from app.services.image_ingestion import ALLOWED_SUFFIXES, ingest_local_image
 
 
@@ -14,6 +14,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    init_db()
     if not args.image_dir.exists():
         raise SystemExit(f"Directory not found: {args.image_dir}")
     files = [path for path in sorted(args.image_dir.iterdir()) if path.suffix.lower() in ALLOWED_SUFFIXES]

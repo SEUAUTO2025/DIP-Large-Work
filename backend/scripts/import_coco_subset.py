@@ -5,7 +5,7 @@ from pathlib import Path
 
 import _bootstrap  # noqa: F401
 from app.config import settings
-from app.database import SessionLocal
+from app.database import SessionLocal, init_db
 from app.models import ImageAsset
 from app.services.image_ingestion import ingest_local_image
 
@@ -30,6 +30,7 @@ def sample_images(images: list[dict], limit: int, seed: int) -> list[dict]:
 
 def main() -> None:
     args = parse_args()
+    init_db()
     val_dir = args.coco_dir / "val2017"
     captions_path = args.coco_dir / "annotations" / "captions_val2017.json"
     if not val_dir.exists() or not captions_path.exists():

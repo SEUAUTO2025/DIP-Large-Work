@@ -5,11 +5,11 @@ from fastapi.staticfiles import StaticFiles
 
 from app.api import agent, experiments, health, images, search
 from app.config import settings
-from app.database import Base, engine
+from app.database import init_db
 from app.services.model_service import ModelReadinessError
 
 
-Base.metadata.create_all(bind=engine)
+init_db()
 
 app = FastAPI(title="VisionVault Agent API", version="1.0.0")
 
@@ -40,4 +40,3 @@ app.include_router(images.router, prefix="/api/images", tags=["images"])
 app.include_router(search.router, prefix="/api/search", tags=["search"])
 app.include_router(agent.router, prefix="/api/agent", tags=["agent"])
 app.include_router(experiments.router, prefix="/api/experiments", tags=["experiments"])
-
